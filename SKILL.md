@@ -1,6 +1,7 @@
 ---
 name: ai-repo-architect
 description: This skill should be used when the user asks to "initialize a repo for AI", "bootstrap AGENTS.md", "audit agent instructions", "optimize repository context", "set up CLAUDE.md or GEMINI.md", "prevent documentation drift", or "restructure a web app for mobile". Initializes, audits, and optimizes repositories for AI-native web and mobile development across Claude Code, Codex, Cursor, and Gemini CLI.
+license: MIT
 metadata:
   version: "1.0.0"
 ---
