@@ -27,8 +27,10 @@ Install into your project (`.agents/skills/`) or your global skills directory so
 ### Using the Skills CLI
 
 ```bash
-npx skills add <owner>/ai-repo-architect
+npx skills add emrekent/ai-repo-architect
 ```
+
+Add `-g` for a global install. Requires Node.js 22.20 or later.
 
 ### Manual Installation
 
@@ -36,10 +38,10 @@ Clone or copy this repository into your project or global skills folder:
 
 ```bash
 # Project-local (shared across Codex, Cursor, Gemini CLI, Claude Code)
-git clone <repo-url> .agents/skills/ai-repo-architect
+git clone https://github.com/emrekent/ai-repo-architect.git .agents/skills/ai-repo-architect
 
 # Or user-global
-git clone <repo-url> ~/.agents/skills/ai-repo-architect
+git clone https://github.com/emrekent/ai-repo-architect.git ~/.agents/skills/ai-repo-architect
 ```
 
 ## Usage Examples
@@ -74,6 +76,7 @@ The agent designs explicit workspace boundaries (`apps/web/`, `apps/mobile/`, `p
 ai-repo-architect/
 ├── SKILL.md                        # Canonical skill definition and execution workflow
 ├── README.md                       # Overview, installation, and usage examples
+├── LICENSE                         # MIT License
 └── references/
     ├── templates.md                # Minimal, copy-ready file templates
     └── platform-matrix.md          # Tool quirks, monorepo rules, and evidence basis
@@ -81,4 +84,4 @@ ai-repo-architect/
 
 ## License
 
-MIT (or update to match repository license).
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Emre Kent.
