@@ -11,13 +11,21 @@ Reference guide for cross-tool instruction discovery, web/mobile monorepo bounda
 | **Cursor** | `AGENTS.md` (root and nested) and `.cursor/rules/*.mdc` | `.agents/skills/` | `.cursor/rules/` requires `.mdc` with `description`, `globs`, or `alwaysApply` frontmatter; plain `.md` files are not equivalent rules. |
 | **Gemini CLI** | `GEMINI.md` (hierarchical; deeper supplements/overrides broader) | `.agents/skills/` | Inspect effective context with `/memory show`. Do not assume Claude `@` import syntax works without verifying the installed version. |
 
+### Native Discovery vs. On-Demand Reading
+
+- **Native instruction discovery:** the tool loads the file automatically (per the table above: `AGENTS.md` for Codex and Cursor, `CLAUDE.md` for Claude Code, `GEMINI.md` for Gemini CLI). Claude Code and Gemini CLI reach `AGENTS.md` only via the thin `@AGENTS.md` import / pointer in their own file; confirm in the installed version (Gemini: `/memory show`).
+- **On-demand reading:** `README.md`, `ROADMAP.md`, and specialized docs are not assumed to be auto-loaded by any tool; the agent reads relevant sections when `AGENTS.md` context rules direct it to.
+- **Conductor:** native instruction discovery is not documented in this matrix; treat it as unverified and have the agent read `AGENTS.md` explicitly (for example via the task prompt or repository setup) until confirmed for the installed version. No auto-loading, config keys, or compatibility beyond this are claimed.
+- Skills discovery (`.agents/skills/`) is separate from instruction discovery; see the table above.
+
 ### Portability Model
 
 1. Keep `AGENTS.md` as the single canonical source of truth.
 2. Add `CLAUDE.md` (`@AGENTS.md`) only if Claude Code is used.
 3. Add `GEMINI.md` (short pointer to `AGENTS.md`) only if Gemini CLI is used.
 4. Use `.agents/skills/` for portable on-demand workflows shared across tools.
-5. Never duplicate full policy text across `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/`.
+5. Keep product description in `README.md` and task/progress state in `ROADMAP.md`; never copy them into vendor files.
+6. Never duplicate full policy text across `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/`.
 
 ## 2. Web, Mobile, and Shared Monorepo Boundaries
 
@@ -31,7 +39,8 @@ Reference guide for cross-tool instruction discovery, web/mobile monorepo bounda
 ```text
 project/
 ├── AGENTS.md                 # Shared commands, completion contract, repo-wide constraints
-├── README.md                 # Human setup and workspace map
+├── README.md                 # Product, architecture, setup, and workspace map
+├── ROADMAP.md                # Phases, tasks, acceptance criteria, progress (Standard profile)
 ├── apps/
 │   ├── web/
 │   │   ├── AGENTS.md         # Web commands, browser/DOM verification

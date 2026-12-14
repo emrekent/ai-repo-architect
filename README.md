@@ -1,14 +1,24 @@
 # ai-repo-architect
 
-A portable, platform-neutral agent skill for initializing, auditing, and optimizing repositories for AI-native software development. Designed for solo builders and small teams shipping web and mobile apps with **Claude Code**, **Codex**, **Cursor**, and **Gemini CLI**.
+A portable, platform-neutral agent skill for initializing, auditing, and optimizing repositories for AI-native software development. Designed for solo builders and small teams shipping web and mobile apps with **Claude Code**, **Codex**, **Cursor**, **Gemini CLI**, and **Conductor**. Current version: **1.1.0**.
 
 ## What It Does
 
 `ai-repo-architect` replaces bloated, drift-prone instruction files with the smallest effective repository architecture:
 
-- **Initialize:** Establishes a minimal, high-signal baseline (`AGENTS.md`, human-focused `README.md`, and thin vendor entry points only for active tools) derived strictly from inspected project files.
-- **Audit:** Diagnoses missing, redundant, outdated, or conflicting instructions, token bloat, unverified commands, security gaps, and broken package boundaries.
-- **Optimize:** Prunes bloated context, consolidates duplicated rules into a single source of truth, introduces on-demand `.agents/skills/` when workflows repeat, and structures shared web/mobile boundaries when a project expands.
+- **Initialize:** Selects the smallest appropriate repository profile and generates only the necessary files (`AGENTS.md`, `README.md`, and `ROADMAP.md` for active software projects, plus thin vendor entry points only for active tools), derived strictly from inspected project files.
+- **Audit:** Read-only by default. Diagnoses missing, redundant, outdated, or conflicting instructions, duplicated ownership, conflicting task states, token bloat, unverified commands, security gaps, and broken package boundaries.
+- **Optimize:** Prunes bloated context, consolidates duplicated rules into a single source of truth, introduces on-demand `.agents/skills/` when workflows repeat, and structures shared web/mobile boundaries when a project expands. Consolidating legacy `BRIEF.md`/`CHECKLIST.md`/`CHANGELOG.md` content into canonical owners happens only when authorized and never silently deletes files.
+
+## Repository Profiles
+
+| Profile | Files | Default for |
+|---|---|---|
+| Minimal | `AGENTS.md`, `README.md` | Small or untracked work |
+| Standard | `AGENTS.md`, `README.md`, `ROADMAP.md` | Active software projects |
+| Extended | Standard + specialized docs, only when justified | Demonstrated complexity or operational needs |
+
+Ownership: `AGENTS.md` = agent operating rules; `README.md` = product, architecture, setup (replaces `BRIEF.md`); `ROADMAP.md` = tasks, progress, backlog (replaces `CHECKLIST.md`); `CHANGELOG.md` is conditional. Task lifecycle: Planned → Implemented → Validated → In review → Merged → Accepted → Released, established from Git/PR/test/deployment evidence. Details live in `SKILL.md`.
 
 ## Core Coverage
 
@@ -18,7 +28,8 @@ A portable, platform-neutral agent skill for initializing, auditing, and optimiz
 - Web, mobile, and shared web-to-mobile monorepo boundaries (contracts/domain shared, UI/native separate)
 - Risk-based verification, deterministic enforcement, and OWASP-aligned AI security guardrails
 - Conditional adoption of subagents, hooks, worktrees, and MCP servers (only after observed friction)
-- Documentation drift prevention
+- Repository profiles, canonical information ownership, evidence-based lifecycle states, and on-demand context loading
+- Documentation drift prevention and non-destructive migration
 
 ## Installation
 
@@ -52,7 +63,7 @@ Prompt your agent in a freshly scaffolded Next.js, Vite, or Astro repository:
 
 > "Use `ai-repo-architect` to initialize this repository for Claude Code and Cursor."
 
-The agent inspects `package.json`, lockfiles, and existing configs, then creates a concise `AGENTS.md` with verified commands, a human `README.md`, and a thin `CLAUDE.md` (`@AGENTS.md`) without inventing scripts or adding unnecessary monorepo folders.
+The agent inspects `package.json`, lockfiles, and existing configs, then creates a concise `AGENTS.md` with verified commands, a `README.md`, a `ROADMAP.md` (Standard profile for an active project), and a thin `CLAUDE.md` (`@AGENTS.md`) without inventing scripts or adding unnecessary monorepo folders.
 
 ### 2. Audit an Existing, Poorly Documented Repository
 
@@ -62,7 +73,13 @@ Prompt your agent in an older project with stale docs or duplicated rules across
 
 The agent inspects all instruction files and manifests, then returns a prioritized report classifying issues (`missing`, `redundant`, `outdated`, `conflicting`) and separating mandatory fixes from optional recommendations.
 
-### 3. Expand a Web App to Mobile
+### 3. Migrate Legacy Docs to the Standard Profile
+
+> "Use `ai-repo-architect` in Optimize mode to consolidate `BRIEF.md` and `CHECKLIST.md` into `README.md` and `ROADMAP.md`. Show the mapping first; keep the legacy files until I approve removal."
+
+The agent inspects the docs and Git state, maps each responsibility to its canonical owner, preserves requirements, unfinished tasks, acceptance criteria, decisions, and history, updates references, and lists legacy files left in place.
+
+### 4. Expand a Web App to Mobile
 
 Prompt your agent when adding an Expo / React Native app alongside an existing web app:
 
@@ -74,11 +91,11 @@ The agent designs explicit workspace boundaries (`apps/web/`, `apps/mobile/`, `p
 
 ```text
 ai-repo-architect/
-├── SKILL.md                        # Canonical skill definition and execution workflow
+├── SKILL.md                        # Canonical skill: modes, workflow, decision rules, documentation standard
 ├── README.md                       # Overview, installation, and usage examples
 ├── LICENSE                         # MIT License
 └── references/
-    ├── templates.md                # Minimal, copy-ready file templates
+    ├── templates.md                # AGENTS.md, README.md, ROADMAP.md, vendor, nested, skill, and ADR templates
     └── platform-matrix.md          # Tool quirks, monorepo rules, and evidence basis
 ```
 
